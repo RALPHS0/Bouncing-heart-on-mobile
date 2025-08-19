@@ -1,0 +1,46 @@
+body{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #42445A;
+  min-height: 100vh;
+  overflow: hidden;
+  font-family: cursive;
+}
+
+.heart{
+  position: absolute;
+  width: 20vh;
+  height: 30vh;
+  animation: bounce .5s cubic-bezier(.8, -.5, .2, 1.4) infinite alternate;
+  
+}
+
+.heart::before{
+  content:'';
+  width: 20vh;
+  height: 30vh;
+  background-color: #DF00FF;
+  transform: rotate(45deg);
+  position: absolute;
+  left: 22px;
+  border-radius: 50% 50% 0 0;
+}
+
+.heart::after{
+  content:'';
+  width: 20vh;
+  height: 30vh;
+  transform: rotate(-46deg);
+  position: absolute;
+  left: -35px;
+  border-radius: 50% 50% 0 0;
+  background-color: #A200FF;
+}
+
+@keyframes bounce{
+  100%{
+    transform: translate3d(0, 100px, 0)
+    scale3d(1.05, 0.95, 1);
+  }
+}
